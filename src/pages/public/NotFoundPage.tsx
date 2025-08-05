@@ -1,3 +1,7 @@
 export const NotFoundPage = () => {
-  return <div>NotFoundPage</div>;
+  return (
+    <div>
+      <h1>NOT FOUND</h1>
+    </div>
+  );
 };

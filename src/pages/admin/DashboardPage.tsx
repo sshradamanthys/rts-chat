@@ -1,3 +1,7 @@
 export const DashboardPage = () => {
-  return <div>DashboardPage</div>;
+  return (
+    <div>
+      <h1>DASHBOARD</h1>
+    </div>
+  );
 };

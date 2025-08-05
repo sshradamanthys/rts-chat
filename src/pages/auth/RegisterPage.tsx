@@ -1,3 +1,7 @@
 export const RegisterPage = () => {
-  return <div>RegisterPage</div>;
+  return (
+    <div>
+      <h1>REGISTER</h1>
+    </div>
+  );
 };

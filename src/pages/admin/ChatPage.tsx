@@ -1,4 +1,7 @@
-const ChatPage = () => {
-  return <div>ChatPage</div>;
+export const ChatPage = () => {
+  return (
+    <div>
+      <h1>CHAT</h1>
+    </div>
+  );
 };
-export default ChatPage;
