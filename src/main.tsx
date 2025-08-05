@@ -1,10 +1,18 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.tsx";
 
-createRoot(document.getElementById('root')!).render(
+import { FirebaseAppProvider } from "reactfire";
+import { firebaseConfig } from "./config/firebase.ts";
+import FirebaseServices from "./config/FirebaseServices.tsx";
+
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <FirebaseAppProvider firebaseConfig={firebaseConfig}>
+      <FirebaseServices>
+        <App />
+      </FirebaseServices>
+    </FirebaseAppProvider>
+  </StrictMode>
+);
