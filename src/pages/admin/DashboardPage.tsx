@@ -1,8 +1,9 @@
-import { useAuth, useUser } from "reactfire";
+import { useAuthActions } from "@/hooks/useAuthActions";
+import { useUser } from "reactfire";
 
 export const DashboardPage = () => {
-  const auth = useAuth();
   const { data: user } = useUser();
+  const { logout } = useAuthActions();
 
   if (!user) {
     return <div>Loading user data...</div>;
@@ -15,7 +16,7 @@ export const DashboardPage = () => {
       <h1>DASHBOARD</h1>
       <p>Welcome, {user?.displayName || "Guest"}</p>
       <p>Email: {user?.email || "Not provided"}</p>
-      <button onClick={() => auth.signOut()}>sign out</button>
+      <button onClick={logout}>sign out</button>
     </div>
   );
 };
