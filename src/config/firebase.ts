@@ -1,8 +1,8 @@
 export const firebaseConfig = {
-  apiKey: "AIzaSyCYqMDPlOCx94mTWG2a_Lc99elaSC6d1h0",
-  authDomain: "bw-rts-2025.firebaseapp.com",
-  projectId: "bw-rts-2025",
-  storageBucket: "bw-rts-2025.firebasestorage.app",
-  messagingSenderId: "456232810455",
-  appId: "1:456232810455:web:b99084b30afaaf13e27d92",
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
