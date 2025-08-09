@@ -24,3 +24,13 @@ export const registerZodSchema = z
   });
 
 export type RegisterZodSchemaType = z.infer<typeof registerZodSchema>;
+
+export const profileZodSchema = z.object({
+  displayName: z
+    .string()
+    .min(1, "Display name is required")
+    .max(50, "Display name must be at most 50 characters long"),
+  photoUrl: z.url("Invalid URL format"),
+});
+
+export type ProfileZodSchemaType = z.infer<typeof profileZodSchema>;

@@ -1,5 +1,6 @@
-import { Navigate, Outlet } from "react-router";
+import Navbar from "@/components/Navbar";
 import { useSigninCheck } from "reactfire";
+import { Navigate, Outlet } from "react-router";
 
 export const AdminLayout = () => {
   const { status, data: signInCheckResult, hasEmitted } = useSigninCheck();
@@ -12,9 +13,11 @@ export const AdminLayout = () => {
     return <Navigate to="/auth/login" replace={true} />;
   }
   return (
-    <div>
-      <h2>Admin Layout</h2>
-      <Outlet />
-    </div>
+    <>
+      <Navbar />
+      <div className="container mx-auto p-4">
+        <Outlet />
+      </div>
+    </>
   );
 };

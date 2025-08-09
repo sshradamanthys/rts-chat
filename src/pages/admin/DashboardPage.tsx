@@ -9,13 +9,14 @@ export const DashboardPage = () => {
     return <div>Loading user data...</div>;
   }
 
-  console.log("User data:", user.displayName);
+  console.log(user?.toJSON());
 
   return (
     <div>
       <h1>DASHBOARD</h1>
-      <p>Welcome, {user?.displayName || "Guest"}</p>
-      <p>Email: {user?.email || "Not provided"}</p>
+
+      <pre>{JSON.stringify(user, null, 2)}</pre>
+
       <button onClick={logout}>sign out</button>
     </div>
   );
