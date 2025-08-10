@@ -9,11 +9,10 @@ export const DashboardPage = () => {
     return <div>Loading user data...</div>;
   }
 
-  console.log(user?.toJSON());
-
   return (
     <div>
       <h1>DASHBOARD</h1>
+      <img src={user.photoURL || ""} width="100" alt="" />
 
       <pre>{JSON.stringify(user, null, 2)}</pre>
 

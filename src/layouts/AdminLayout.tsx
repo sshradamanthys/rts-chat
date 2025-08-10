@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import { useSigninCheck } from "reactfire";
 import { Navigate, Outlet } from "react-router";
+import { Toaster } from "@/components/ui/sonner";
 
 export const AdminLayout = () => {
   const { status, data: signInCheckResult, hasEmitted } = useSigninCheck();
@@ -15,8 +16,9 @@ export const AdminLayout = () => {
   return (
     <>
       <Navbar />
-      <div className="container mx-auto p-4">
+      <div className="max-w-md w-full">
         <Outlet />
+        <Toaster position="top-right" richColors />
       </div>
     </>
   );

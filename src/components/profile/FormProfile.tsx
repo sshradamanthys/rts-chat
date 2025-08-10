@@ -15,7 +15,6 @@ import {
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Mail } from "lucide-react";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { User } from "firebase/auth";
@@ -30,19 +29,18 @@ const FormProfile = ({ user }: Props) => {
     resolver: zodResolver(profileZodSchema),
     defaultValues: {
       displayName: user?.displayName || "",
-      photoUrl: user?.photoURL || "",
+      photoURL: user?.photoURL || "",
     },
   });
 
   const onSubmit = async (data: ProfileZodSchemaType) => {
     const response = await updateProfileData(data);
-    if (!response.success) {
-      toast.error("Error updating profile");
-
-      return;
+    if (response.success) {
+      console.log("ok");
+      return toast.success("Profile updated successfully");
     }
 
-    toast.success("Profile updated successfully");
+    toast.error("Error updating profile");
   };
 
   return (
@@ -55,11 +53,7 @@ const FormProfile = ({ user }: Props) => {
             <FormItem>
               <FormLabel>Username</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="Insert your Display Name"
-                  {...field}
-                  type="text"
-                />
+                <Input placeholder="shadcn" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -68,16 +62,12 @@ const FormProfile = ({ user }: Props) => {
 
         <FormField
           control={form.control}
-          name="photoUrl"
+          name="photoURL"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Photo URL</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="Insert your Photo URL"
-                  {...field}
-                  type="url"
-                />
+                <Input placeholder="https://example.com/photo.jpg" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -85,7 +75,6 @@ const FormProfile = ({ user }: Props) => {
         />
 
         <Button type="submit" className="w-full" disabled={loading}>
-          <Mail className="mr-2" />
           {loading ? "Loading..." : "Update Profile"}
         </Button>
       </form>

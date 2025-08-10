@@ -21,18 +21,14 @@ export const useProfileActions = () => {
         photoURL: data.photoURL || user.photoURL,
       });
 
-      await user.reload();
-
       return {
         success: true,
-        error: null,
       };
     } catch (error) {
       console.error("Error updating profile: ", error);
 
       return {
         success: false,
-        error,
       };
     } finally {
       setLoading(false);
