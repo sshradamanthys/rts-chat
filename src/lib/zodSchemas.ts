@@ -34,3 +34,16 @@ export const profileZodSchema = z.object({
 });
 
 export type ProfileZodSchemaType = z.infer<typeof profileZodSchema>;
+
+export const taskZodSchema = z.object({
+  title: z
+    .string()
+    .min(3, "Title must be at least 3 characters long")
+    .max(50, "Title must be at most 50 characters long"),
+  description: z
+    .string()
+    .max(200, "Description must be at most 200 characters long")
+    .optional(),
+});
+
+export type TaskZodSchemaType = z.infer<typeof taskZodSchema>;

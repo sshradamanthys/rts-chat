@@ -9,6 +9,7 @@ import { RegisterPage } from "./pages/auth/RegisterPage";
 import { ChatPage } from "./pages/admin/ChatPage";
 import { DashboardPage } from "./pages/admin/DashboardPage";
 import { ProfilePage } from "./pages/admin/ProfilePage";
+import TaskPage from "./pages/admin/TaskPage";
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
         <Route index element={<DashboardPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="chat" element={<ChatPage />} />
+        <Route path="task" element={<TaskPage />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

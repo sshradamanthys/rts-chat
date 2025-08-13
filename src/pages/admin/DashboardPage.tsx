@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useAuthActions } from "@/hooks/useAuthActions";
 import { useUser } from "reactfire";
 
@@ -10,13 +11,22 @@ export const DashboardPage = () => {
   }
 
   return (
-    <div>
-      <h1>DASHBOARD</h1>
-      <img src={user.photoURL || ""} width="100" alt="" />
+    <div className="flex flex-col gap-2 py-8 px-16 rounded-md bg-stone-800 text-stone-100">
+      <h1 className="text-center my-2">Dashboard</h1>
+      <img
+        src={user.photoURL || ""}
+        width="100"
+        alt=""
+        className="rounded-full"
+      />
 
-      <pre>{JSON.stringify(user, null, 2)}</pre>
+      <h2>Welcome {user!.displayName}</h2>
+      <p>Email: {user!.email} </p>
+      <p>ID: {user!.uid}</p>
 
-      <button onClick={logout}>sign out</button>
+      <Button onClick={logout} variant={"destructive"} className="mt-4 mb-2">
+        sign out
+      </Button>
     </div>
   );
 };
