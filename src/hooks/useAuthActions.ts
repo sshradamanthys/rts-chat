@@ -9,6 +9,7 @@ import {
 import type { AuthError } from "firebase/auth";
 import { GoogleAuthProvider } from "firebase/auth";
 import { useAuth } from "reactfire";
+import { useUserActions } from "./useUserActions";
 
 interface AuthActionsResponse {
   success: boolean;
@@ -19,6 +20,8 @@ export const useAuthActions = () => {
   const [loading, setLoading] = useState(false);
 
   const auth = useAuth();
+
+  const { createOrUpdateUser } = useUserActions();
 
   const register = async (data: {
     email: string;
@@ -37,6 +40,8 @@ export const useAuthActions = () => {
         await updateProfile(currentUser.user, {
           displayName: data.displayName,
         });
+
+        await createOrUpdateUser(currentUser.user);
 
         await currentUser.user.reload();
       }
@@ -85,7 +90,9 @@ export const useAuthActions = () => {
     setLoading(true);
     try {
       const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
+      const data = await signInWithPopup(auth, provider);
+
+      await createOrUpdateUser(data.user);
 
       return {
         success: true,
