@@ -30,7 +30,7 @@ const AuthenticatedLayout = () => {
   return (
     <div>
       <Navbar />
-      <div className="max-w-md w-full mt-16 mx-auto">
+      <div className="w-3/4 mt-16 mx-auto">
         <Outlet />
         <Toaster position="top-right" richColors />
       </div>

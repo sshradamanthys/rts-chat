@@ -47,3 +47,12 @@ export const taskZodSchema = z.object({
 });
 
 export type TaskZodSchemaType = z.infer<typeof taskZodSchema>;
+
+export const messageZodSchema = z.object({
+  text: z
+    .string()
+    .min(1, "Message is required")
+    .max(500, "Message must be at most 500 characters long"),
+});
+
+export type MessageZodSchemaType = z.infer<typeof messageZodSchema>;
